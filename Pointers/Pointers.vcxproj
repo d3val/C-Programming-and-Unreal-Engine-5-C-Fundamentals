@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="IntroToPointers.cpp" />
     <ClCompile Include="Pointers.cpp" />
+    <ClCompile Include="VoidPointers.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
