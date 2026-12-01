@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArraysAndPointers.cpp" />
     <ClCompile Include="ConstAndPointers.cpp" />
     <ClCompile Include="IntroToPointers.cpp" />
     <ClCompile Include="Pointers.cpp" />

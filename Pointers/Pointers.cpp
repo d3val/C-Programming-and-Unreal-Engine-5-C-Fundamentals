@@ -3,15 +3,30 @@ using namespace std;
 
 int main()
 {
-	//Los array son punteros constantes, es decir, no se puede cambiar la direccion de memoria a la que apunta el puntero.
-	int array[]{ 1, 2, 3, 4, 5 };
+	int x{ 5 }, y{ 10 };
+	int* ptr{ &x };
+	int& xRef{ x }; //referencia a la variable. Deben ser inicializadas al declararse.
 
-	cout << array << endl;
-	cout << &array[0] << endl;
+	cout << "x: " << x << endl;
+	cout << "xRef: " << xRef << endl;
+	cout << "ptr: " << *ptr << endl;
 
-	int* ptr{ array };
-	cout << ptr << endl;
-	cout << *ptr << endl;
-	cout << ptr[4] << endl;
+	x = 20;
+	cout << "x: " << x << endl;
+	cout << "xRef: " << xRef << endl;
+	cout << "ptr: " << *ptr << endl;
 
+	//Al modificar el valor de la referencia, se modifica el valor de la variable a la que apunta.
+	xRef = 30;
+	cout << "x: " << x << endl;
+	cout << "xRef: " << xRef << endl;
+	cout << "ptr: " << *ptr << endl;
+
+	//No es posible modificar la referencia una vez inicializada.
+	//xRef = &y; // Error: no se puede reasignar una referencia
+
+	ptr = &y;
+	cout << "x: " << x << endl;
+	cout << "xRef: " << xRef << endl;
+	cout << "ptr: " << *ptr << endl;
 }
