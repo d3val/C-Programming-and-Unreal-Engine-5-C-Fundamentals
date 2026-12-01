@@ -1,44 +1,21 @@
 #include <iostream>
 using namespace std;
 
-struct PlayerStats
-{
-	int health;
-	int level;
-	int xp;
-	int mp;
-	int damage;
-	int defense;
-} player1;
-
 int main()
 {
-	//Los punteros son variables que almacenan la ubicacion de memoria de otra variable
+	int i = 2;
+	double d = 3.14;
 
-	int demoVar = 12;
-	//Para declarar un puntero se utiliza el operador "*"
-	//Es necesario indicar el tipo de dato al que apunta el puntero y debe coincidir con el tipo de dato de la variable a la que apunta.
-	//Tambien es importante inicializar el puntero al momento de la declaracion.
-	//Si no se inicializa el puntero, este puede apuntar a cualquier ubicacion de memoria y puede causar currupcion en memoria.
+	//Un puntero void es un puntero que puede apuntar a cualquier tipo de dato, pero no se puede desreferenciar directamente.
+	void* ptr = &i;
+	ptr = &d;
 
-	//nullptr es un valor especial que indica que el puntero no apunta a ninguna ubicacion de memoria valida.
-	int* demoPtr = nullptr;
-	//Aqui se asigna la direccion de memoria de demoVar al puntero demoPtr
+	//No es posible desreferenciar un puntero void, ya que no se conoce el tipo de dato al que apunta.
+	//*ptr = 5.0; 
 
+	//Para desreferenciar un puntero void, es necesario hacer un cast al tipo de dato al que apunta.
+	double y = *(double*)ptr = 5.5;
+	cout << y << endl;
 
-	//para obtener la direccion de una variable se utiliza el operador "&
-	demoPtr = &demoVar;
-
-	//Para acceder al valor de un puntero es necesario desreferenciarlo
-	cout << "Valor de la variable apuntada: " << *demoPtr << endl;
-	//Ubicacion de la variable en memoria
-	cout << "Ubicacion en memoria: " << demoPtr << endl;
-
-	cout << "Tamaño del puntero: " << sizeof(demoPtr) << " bits" << endl;
-
-	//Los punteros son mucho mas ligeros que algun objeto puesto que solamente almacenan una direccion en memoria
-	PlayerStats* stats{ &player1 };
-	cout << "Tamaño del objeto PlayerStats:" << sizeof(player1) << " bits" << endl;
-	cout << "Tamaño del puntero que apunta al objeto Player stats: " << sizeof(stats) << " bits" << endl;
 
 }
