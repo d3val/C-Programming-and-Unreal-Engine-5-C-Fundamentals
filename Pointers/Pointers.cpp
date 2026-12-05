@@ -1,32 +1,37 @@
 #include <iostream>
 using namespace std;
 
+void Swap(int& a, int& b)
+{
+	int temp = a;
+	a = b;
+	b = temp;
+}
+
+void InputScores(int& x, int& y, int& z)
+{
+	cout << "Enter three scores: ";
+	cin >> x >> y >> z;
+}
+
+float Average(int a, int b, int c)
+{
+	return (a + b + c) / 3.0;
+}
+
+
 int main()
 {
-	int x{ 5 }, y{ 10 };
-	int* ptr{ &x };
-	int& xRef{ x }; //referencia a la variable. Deben ser inicializadas al declararse.
+	int score1, score2, score3;
 
-	cout << "x: " << x << endl;
-	cout << "xRef: " << xRef << endl;
-	cout << "ptr: " << *ptr << endl;
+	int x = 5;
+	int y = 10;
+	cout << "x = " << x << ", y = " << y << endl;
+	Swap(x, y);
+	cout << "x = " << x << ", y = " << y << endl;
 
-	x = 20;
-	cout << "x: " << x << endl;
-	cout << "xRef: " << xRef << endl;
-	cout << "ptr: " << *ptr << endl;
+	InputScores(score1, score2, score3);
 
-	//Al modificar el valor de la referencia, se modifica el valor de la variable a la que apunta.
-	xRef = 30;
-	cout << "x: " << x << endl;
-	cout << "xRef: " << xRef << endl;
-	cout << "ptr: " << *ptr << endl;
-
-	//No es posible modificar la referencia una vez inicializada.
-	//xRef = &y; // Error: no se puede reasignar una referencia
-
-	ptr = &y;
-	cout << "x: " << x << endl;
-	cout << "xRef: " << xRef << endl;
-	cout << "ptr: " << *ptr << endl;
+	cout << "Scores entered: " << score1 << ", " << score2 << ", " << score3 << endl;
+	cout << "Average: " << Average(score1, score2, score3) << endl;
 }
