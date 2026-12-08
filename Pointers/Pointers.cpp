@@ -1,37 +1,25 @@
 #include <iostream>
 using namespace std;
 
-void Swap(int& a, int& b)
+struct GameStats
 {
-	int temp = a;
-	a = b;
-	b = temp;
-}
+	int currentLevel = 3;
 
-void InputScores(int& x, int& y, int& z)
-{
-	cout << "Enter three scores: ";
-	cin >> x >> y >> z;
-}
-
-float Average(int a, int b, int c)
-{
-	return (a + b + c) / 3.0;
-}
-
+	int getCurrentLevel()
+	{
+		return currentLevel;
+	}
+};
 
 int main()
 {
-	int score1, score2, score3;
+	GameStats* gameStats = new GameStats();
 
-	int x = 5;
-	int y = 10;
-	cout << "x = " << x << ", y = " << y << endl;
-	Swap(x, y);
-	cout << "x = " << x << ", y = " << y << endl;
+	cout << (*gameStats).getCurrentLevel() << endl;
 
-	InputScores(score1, score2, score3);
+	// Otra forma de acceder a los miembros de un objeto a través de un puntero es usando el operador "->"
+	cout << gameStats->getCurrentLevel() << endl;
 
-	cout << "Scores entered: " << score1 << ", " << score2 << ", " << score3 << endl;
-	cout << "Average: " << Average(score1, score2, score3) << endl;
+
+	return 0;
 }

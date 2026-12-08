@@ -11,7 +11,7 @@ void Swap(int& a, int& b)
 void InputScores(int& x, int& y, int& z)
 {
 	cout << "Enter three scores: ";
-	cin >> x >> y >> z;
+	cin >> x >> y >> z;  
 }
 
 float Average(int a, int b, int c)
@@ -32,6 +32,12 @@ int FunctionsAndReferences()
 
 	InputScores(score1, score2, score3);
 
+	//Debido a que la funcion InputScores recibe referencias,
+	//los valores de score1, score2 y score3 se actualizan en la funcion
+	//La ventaja de esto es que no se crea una copia de las variables,
+	//lo que ahorra memoria y tiempo de ejecucion
 	cout << "Scores entered: " << score1 << ", " << score2 << ", " << score3 << endl;
 	cout << "Average: " << Average(score1, score2, score3) << endl;
+
+	return 0;
 }

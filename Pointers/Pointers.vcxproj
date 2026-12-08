@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="ArraysAndPointers.cpp" />
     <ClCompile Include="ConstAndPointers.cpp" />
+    <ClCompile Include="FunctionsAndReferences.cpp" />
     <ClCompile Include="IntroToPointers.cpp" />
     <ClCompile Include="Pointers.cpp" />
     <ClCompile Include="References.cpp" />
