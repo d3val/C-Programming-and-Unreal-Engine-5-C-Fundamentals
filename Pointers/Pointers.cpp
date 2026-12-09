@@ -1,24 +1,17 @@
 #include <iostream>
 using namespace std;
 
-struct GameStats
+void incrementInt(int *x)
 {
-	int currentLevel = 3;
-
-	int getCurrentLevel()
-	{
-		return currentLevel;
-	}
-};
+	// Incrementa el valor de la variable
+	(*x)++;
+	cout << "value = " << *x << endl;
+}
 
 int main()
 {
-	GameStats* gameStats = new GameStats();
-
-	cout << (*gameStats).getCurrentLevel() << endl;
-
-	// Otra forma de acceder a los miembros de un objeto a través de un puntero es usando el operador "->"
-	cout << gameStats->getCurrentLevel() << endl;
+	int score = 5;
+	incrementInt(&score);
 
 
 	return 0;
